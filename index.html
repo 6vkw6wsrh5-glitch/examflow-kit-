@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ExamFlow Kit — Digital Toolkit for Student Projects & Presentations</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #1e3a8a;
+      --accent-hover: #172554;
+      --accent-soft: #eff6ff;
+      --success: #0f766e;
+      --success-soft: #f0fdfa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 56px 0 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .summary-card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .stat-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .stat-list li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--surface-alt);
+      padding-bottom: 8px;
+    }
+
+    .stat-list strong {
+      color: var(--text);
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .preview-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .checklist li {
+      background: var(--surface-alt);
+      padding: 10px 14px;
+      border-radius: 8px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .price-card.featured {
+      border-color: var(--accent);
+      box-shadow: 0 6px 20px rgba(30, 58, 138, 0.08);
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 10px 0 14px;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .modal h3 {
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    .success-box {
+      display: none;
+      background: var(--success-soft);
+      border: 1px solid #99f6e4;
+      color: var(--success);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-top: 12px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      margin-top: 28px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .hero,
+      .grid-3,
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">ExamFlow Kit</div>
+      <nav class="nav-links">
+        <a href="#modules">Modules</a>
+        <a href="#preview">Live Preview</a>
+        <a href="#pricing">Get Access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Digital Student Productivity Toolkit</span>
+        <h1>Plan University Projects & Presentations Without Last-Minute Stress</h1>
+        <p>
+          ExamFlow Kit gives university students structured planners, slide outlines, and milestone trackers
+          designed to turn complex coursework and exam prep into clear daily steps.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="openCheckout('Full ExamFlow Kit', '$14')">Get Full Kit — $14</button>
+          <a href="#preview" class="btn btn-secondary">Preview Modules</a>
+        </div>
+      </div>
+
+      <aside class="summary-card">
+        <h2>What’s Inside the Toolkit</h2>
+        <ul class="stat-list">
+          <li><span>Project Timeline Planner</span><strong>Notion & Excel</strong></li>
+          <li><span>Presentation Slide Decks</span><strong>7–10 Min Structure</strong></li>
+          <li><span>Revision & Exam Tracker</span><strong>Weekly Milestones</strong></li>
+          <li><span>Delivery Format</span><strong>Instant Digital Download</strong></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section id="modules">
+      <h2 class="section-title">Core Modules</h2>
+      <p class="section-sub">Click any module to inspect what students receive inside the digital bundle.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div>
+            <h3>1. Project & Milestone Planner</h3>
+            <p>Break assignments, research stages, and deadlines into clear weekly tasks with priority tags.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="selectPreview('planner')">Inspect Module</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>2. Presentation Blueprint</h3>
+            <p>Structured talking points, slide flow, and Q&A prep tailored for concise academic presentations.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="selectPreview('presentation')">Inspect Module</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <h3>3. Exam Review System</h3>
+            <p>Condense lecture slides into key concepts, practice checklists, and final review sessions.</p>
+          </div>
+          <button class="btn btn-secondary" onclick="selectPreview('exam')">Inspect Module</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="preview">
+      <h2 class="section-title">Interactive Module Preview</h2>
+      <p class="section-sub">Sample breakdown of the selected toolkit component.</p>
+      <div class="preview-box">
+        <div class="preview-header">
+          <h3 id="preview-title">Project & Milestone Planner</h3>
+          <button class="btn btn-primary" onclick="openCheckout('Free Starter Sample', '$0')">Download Free Sample</button>
+        </div>
+        <ul class="checklist" id="preview-items">
+          <li>Define project scope, deliverables, and grading rubric requirements.</li>
+          <li>Assign milestones across weeks leading up to final submission.</li>
+          <li>Track completed drafts, revisions, and readiness status at a glance.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 class="section-title">Simple Digital Pricing</h2>
+      <p class="section-sub">Direct digital delivery with instant access after checkout.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <h3>Starter Sample</h3>
+          <div class="price">$0 <span>/ free trial</span></div>
+          <p>Try a sample planner sheet and presentation outline before upgrading.</p>
+          <button class="btn btn-secondary" onclick="openCheckout('Starter Sample', '$0')">Try Free Sample</button>
+        </div>
+
+        <div class="price-card featured">
+          <h3>Complete ExamFlow Kit</h3>
+          <div class="price">$14 <span>/ one-time</span></div>
+          <p>Full access to all planners, presentation templates, and exam review sheets.</p>
+          <button class="btn btn-primary" onclick="openCheckout('Complete ExamFlow Kit', '$14')">Buy Full Kit</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>ExamFlow Kit — Digital Storefront Prototype</span>
+      <span>Reham Atiah Alharbi — 2406841</span>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal">
+      <h3 id="modalTitle">Checkout — ExamFlow Kit</h3>
+      <p id="modalDesc">Enter your email to simulate instant digital delivery.</p>
+      <form id="checkoutForm" onsubmit="completeOrder(event)">
+        <div class="field">
+          <label for="studentEmail">Student Email</label>
+          <input type="email" id="studentEmail" required placeholder="name@example.com" />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary" id="submitOrderBtn">Confirm Access</button>
+          <button type="button" class="btn btn-secondary" onclick="closeCheckout()">Close</button>
+        </div>
+      </form>
+      <div class="success-box" id="orderSuccess">
+        Order confirmed! Your ExamFlow Kit files are ready for instant download.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const moduleData = {
+      planner: {
+        title: "Project & Milestone Planner",
+        items: [
+          "Define project scope, deliverables, and grading rubric requirements.",
+          "Assign milestones across weeks leading up to final submission.",
+          "Track completed drafts, revisions, and readiness status at a glance."
+        ]
+      },
+      presentation: {
+        title: "Presentation Blueprint",
+        items: [
+          "Organize a clear opening, core argument, demo walkthrough, and closing.",
+          "Keep speaking notes concise for a focused 7–10 minute delivery window.",
+          "Prepare quick answers for common instructor or audience questions."
+        ]
+      },
+      exam: {
+        title: "Exam Review System",
+        items: [
+          "Group lecture topics by weight and personal confidence level.",
+          "Schedule short, distraction-free review blocks without caffeine overload.",
+          "Run a final pre-exam checklist covering formulas, terms, and examples."
+        ]
+      }
+    };
+
+    function selectPreview(key) {
+      const data = moduleData[key];
+      document.getElementById("preview-title").textContent = data.title;
+      const list = document.getElementById("preview-items");
+      list.innerHTML = data.items.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("preview").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openCheckout(planName, priceLabel) {
+      document.getElementById("modalTitle").textContent = `${planName} (${priceLabel})`;
+      document.getElementById("orderSuccess").style.display = "none";
+      document.getElementById("checkoutForm").reset();
+      document.getElementById("checkoutModal").classList.add("open");
+    }
+
+    function closeCheckout() {
+      document.getElementById("checkoutModal").classList.remove("open");
+    }
+
+    function completeOrder(e) {
+      e.preventDefault();
+      document.getElementById("orderSuccess").style.display = "block";
+    }
+  </script>
+</body>
+</html>
